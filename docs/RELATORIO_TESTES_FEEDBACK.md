@@ -75,3 +75,6 @@ OK
 ## 7. Conclusão
 
 Os testes cobrem as operações principais do sistema e confirmam que as funcionalidades centrais estão operando corretamente. O projeto também inclui confirmações de segurança, validação de caminhos e organização automática dos documentos, o que torna a solução adequada para o cenário de gerenciamento de uma biblioteca digital universitária.
+
+
+Revisão final realizada antes da entrega, considerando execução dos testes, documentação e aderência aos requisitos da atividade.
