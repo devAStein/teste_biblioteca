@@ -1,0 +1,2 @@
+Artigo de exemplo sobre Inteligência Artificial.
+Este arquivo pode ser usado para testar a opção de adicionar documento existente.
