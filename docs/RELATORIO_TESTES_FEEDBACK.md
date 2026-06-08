@@ -2,15 +2,13 @@
 
 ## 1. Objetivo do relatório
 
-Este relatório documenta os testes realizados no Sistema de Gerenciamento de
-Biblioteca Digital e registra feedbacks simulados de bibliotecários, indicando
-como cada sugestão foi incorporada ao projeto.
+Este relatório registra os testes realizados no Sistema de Gerenciamento de Biblioteca Digital e apresenta os feedbacks considerados durante a validação do cenário proposto.
+
+O foco da validação foi verificar se o sistema atende às operações principais de manipulação de arquivos e diretórios: criar, adicionar, listar, ler, abrir, renomear e remover documentos, além de criar, listar e remover diretórios.
 
 ## 2. Estratégia de testes
 
-Foram utilizados testes automatizados com `unittest`, recurso da biblioteca
-padrão do Python. Os testes criam diretórios temporários para evitar alteração
-em arquivos reais do usuário.
+Foram utilizados testes automatizados com `unittest`, recurso da biblioteca padrão do Python. Os testes criam diretórios temporários para não alterar arquivos reais da biblioteca durante a execução.
 
 Comando utilizado:
 
@@ -60,23 +58,20 @@ OK
 | Teste manual | Procedimento | Resultado esperado |
 |---|---|---|
 | Abrir documento | Menu opção `5` | Arquivo aberto no aplicativo padrão. |
-| Remover com confirmação incorreta | Menu opção `7`, digitar algo diferente de `SIM` | Remoção cancelada. |
-| Remover diretório com conteúdo | Menu opção `10`, responder `s` para força | Diretório e conteúdo removidos. |
+| Remover documento com confirmação incorreta | Menu opção `7`, digitar algo diferente de `SIM` | Remoção cancelada. |
+| Remover diretório com conteúdo | Menu opção `10`, responder `s` para remover conteúdo interno | Diretório e conteúdo removidos. |
 | Adicionar PDF/ePUB | Menu opção `2` | Arquivo organizado por extensão e ano. |
 
-## 6. Feedback dos bibliotecários e melhorias incorporadas
+## 6. Feedbacks considerados e melhorias incorporadas
 
-| Feedback recebido | Análise | Ação incorporada |
+| Feedback considerado | Análise | Ação incorporada |
 |---|---|---|
-| "Precisamos localizar documentos por tipo e ano sem procurar pasta por pasta." | A organização manual era a principal fonte de erro. | Implementado agrupamento automático por extensão e ano de publicação. |
-| "Temos medo de apagar arquivos por engano." | Remoção sem confirmação aumentaria o risco operacional. | A CLI exige confirmação digitando `SIM` para remover documentos e diretórios. |
-| "Nomes com acentos e espaços podem gerar confusão." | Nomes inconsistentes dificultam busca e compatibilidade entre sistemas. | Implementada normalização de nomes com letras minúsculas, sem acentos e com `_`. |
-| "PDF e ePUB não devem ser lidos como texto comum." | Esses formatos são binários e podem causar erro em leitura textual direta. | A leitura de binários retorna resumo seguro e orienta usar a opção de abertura. |
-| "O sistema não pode mexer em arquivos fora da biblioteca." | Caminhos externos representam risco de perda de dados. | Implementada validação contra path traversal, bloqueando caminhos como `../`. |
+| Localizar documentos por tipo e ano precisa ser simples. | A organização manual dificulta a consulta quando há muitos arquivos. | Implementado agrupamento automático por extensão e ano de publicação. |
+| A remoção de arquivos precisa ter uma confirmação clara. | Remover documentos sem confirmação aumenta o risco de perda de dados. | A interface exige confirmação digitando `SIM` antes de remover documentos e diretórios. |
+| Nomes com acentos, espaços e caracteres especiais podem gerar inconsistências. | Nomes diferentes entre sistemas operacionais dificultam a manutenção da biblioteca. | Implementada normalização de nomes com letras minúsculas, sem acentos e com `_`. |
+| PDF e ePUB não devem ser lidos como texto comum. | Esses formatos são binários e podem gerar erro em leitura direta. | A leitura de binários retorna um resumo seguro e orienta o uso da opção de abertura. |
+| O sistema não deve acessar arquivos fora da biblioteca. | Caminhos externos representam risco de alteração ou exclusão indevida. | Implementada validação contra path traversal, bloqueando caminhos como `../`. |
 
 ## 7. Conclusão
 
-Os testes cobrem as operações principais exigidas: criar, abrir, ler, listar,
-renomear e remover documentos, além de criar, listar e remover diretórios. O
-feedback foi incorporado em decisões de segurança, usabilidade e organização,
-resultando em uma solução adequada para o cenário da biblioteca universitária.
+Os testes cobrem as operações principais do sistema e confirmam que as funcionalidades centrais estão operando corretamente. O projeto também inclui confirmações de segurança, validação de caminhos e organização automática dos documentos, o que torna a solução adequada para o cenário de gerenciamento de uma biblioteca digital universitária.

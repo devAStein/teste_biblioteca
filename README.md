@@ -1,23 +1,31 @@
 # Sistema de Gerenciamento de Biblioteca Digital em Python
 
-Sistema de linha de comando desenvolvido para uma biblioteca universitária que
-precisa organizar documentos digitais, como artigos, teses e livros, reduzindo o
-controle manual e o risco de erro operacional.
+Este projeto implementa um sistema de linha de comando para organizar documentos digitais de uma biblioteca universitária. A proposta é reduzir o controle manual de arquivos, padronizando o armazenamento por tipo de documento e ano de publicação.
 
-## Objetivo da solução
+O sistema foi desenvolvido em Python e utiliza apenas recursos da biblioteca padrão, facilitando a execução em diferentes computadores sem instalação de dependências externas.
 
-O sistema permite cadastrar, consultar, abrir, ler, criar, renomear e remover
-arquivos digitais, além de listar, criar e remover diretórios internos da
-biblioteca. Os documentos são organizados automaticamente por tipo de arquivo e
-ano de publicação.
+## Objetivo
 
-Estrutura adotada:
+O objetivo do sistema é permitir o gerenciamento básico de documentos digitais pelo terminal. A aplicação trabalha com arquivos como artigos, teses, livros, relatórios e demais materiais acadêmicos em formatos como PDF, ePUB, TXT, Markdown, CSV e JSON.
+
+As principais operações disponíveis são:
+
+- cadastrar documentos digitais na biblioteca;
+- listar documentos organizados por tipo e ano;
+- criar documentos textuais;
+- ler documentos textuais;
+- abrir documentos no aplicativo padrão do sistema operacional;
+- renomear documentos;
+- remover documentos;
+- criar, listar e remover diretórios internos.
+
+Os arquivos são armazenados na pasta `biblioteca/`, seguindo a estrutura abaixo:
 
 ```text
 biblioteca/
 ├── pdf/
-│   └── 2024/
-│       └── artigo_cientifico.pdf
+│   └── 2025/
+│       └── artigo_operador_tecnico_ia_2025.pdf
 ├── epub/
 │   └── 2023/
 │       └── livro_digital.epub
@@ -30,18 +38,18 @@ biblioteca/
 
 | Funcionalidade | Situação | Descrição |
 |---|---:|---|
-| Listar documentos | Implementada | Lista todos os documentos agrupados por tipo e ano. |
-| Adicionar documento | Implementada | Copia arquivo externo para a biblioteca e organiza por extensão/ano. |
+| Listar documentos | Implementada | Lista os documentos agrupados por extensão e ano de publicação. |
+| Adicionar documento | Implementada | Copia um arquivo externo para a biblioteca sem apagar o arquivo original. |
 | Criar documento textual | Implementada | Cria arquivos `.txt`, `.md`, `.csv` ou `.json`. |
-| Ler documento | Implementada | Lê conteúdo textual e apresenta resumo seguro para binários. |
+| Ler documento | Implementada | Exibe o conteúdo de arquivos textuais e mostra um resumo para arquivos binários. |
 | Abrir documento | Implementada | Abre o arquivo no aplicativo padrão do sistema operacional. |
-| Renomear documento | Implementada | Renomeia mantendo o arquivo no mesmo diretório. |
-| Remover documento | Implementada | Remove arquivo mediante confirmação no menu. |
-| Criar diretório | Implementada | Cria diretórios internos da biblioteca. |
-| Listar diretórios | Implementada | Lista diretórios existentes na árvore da biblioteca. |
-| Remover diretório | Implementada | Remove diretórios vazios ou com conteúdo, quando confirmado. |
-| Validação de caminhos | Implementada | Bloqueia acesso fora da pasta da biblioteca. |
-| Testes automatizados | Implementada | Testes com `unittest`, usando diretórios temporários. |
+| Renomear documento | Implementada | Renomeia um documento mantendo-o no mesmo diretório. |
+| Remover documento | Implementada | Remove documentos armazenados na biblioteca. |
+| Criar diretório | Implementada | Cria diretórios internos na pasta da biblioteca. |
+| Listar diretórios | Implementada | Lista os diretórios existentes na estrutura da biblioteca. |
+| Remover diretório | Implementada | Remove diretórios vazios ou com conteúdo, mediante confirmação. |
+| Validação de caminhos | Implementada | Impede acesso indevido a arquivos fora da pasta da biblioteca. |
+| Testes automatizados | Implementada | Valida as principais operações usando `unittest` e diretórios temporários. |
 
 ## Tecnologias utilizadas
 
@@ -54,17 +62,17 @@ biblioteca/
   - `unittest`
   - `tempfile`
 
-O projeto não depende de pacotes externos para funcionar.
+O projeto não depende de pacotes externos.
 
 ## Como executar
 
-No terminal, dentro da pasta do projeto:
+No terminal, dentro da pasta do projeto, execute:
 
 ```bash
 python app.py
 ```
 
-Será exibido o menu:
+O sistema exibirá o menu principal:
 
 ```text
 1  - Listar documentos por tipo e ano
@@ -80,20 +88,25 @@ Será exibido o menu:
 0  - Sair
 ```
 
-## Exemplo de uso
+## Exemplos de uso
 
 ### Criar documento textual
 
-1. Execute `python app.py`.
-2. Escolha a opção `3`.
-3. Informe:
-   - Título: `Resumo de Pesquisa`
-   - Extensão: `.txt`
-   - Ano: `2025`
-   - Conteúdo: texto do documento
-   - Finalize com `FIM`
+1. Execute o sistema:
 
-Resultado esperado:
+```bash
+python app.py
+```
+
+2. Escolha a opção `3`.
+3. Informe os dados solicitados:
+   - título do documento;
+   - extensão;
+   - ano de publicação;
+   - conteúdo do documento.
+4. Digite `FIM` para encerrar a inserção do conteúdo.
+
+Exemplo de resultado:
 
 ```text
 biblioteca/txt/2025/resumo_de_pesquisa.txt
@@ -101,15 +114,34 @@ biblioteca/txt/2025/resumo_de_pesquisa.txt
 
 ### Adicionar documento existente
 
-1. Execute `python app.py`.
+1. Execute o sistema:
+
+```bash
+python app.py
+```
+
 2. Escolha a opção `2`.
 3. Informe o caminho do arquivo de origem.
 4. Informe o ano de publicação.
-5. Informe um novo nome, se desejar.
+5. Informe um novo nome, caso queira salvar o arquivo com outro nome dentro da biblioteca.
 
-O arquivo será copiado para a biblioteca, sem apagar o arquivo original.
+Exemplo de origem:
+
+```text
+exemplos/documentos_origem/artigo_operador_tecnico_ia_2025.pdf
+```
+
+Exemplo de destino criado pelo sistema:
+
+```text
+biblioteca/pdf/2025/artigo_operador_tecnico_ia_2025.pdf
+```
+
+O arquivo original permanece na pasta de origem.
 
 ## Como executar os testes
+
+Para executar os testes automatizados, utilize:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -119,10 +151,13 @@ Resultado esperado:
 
 ```text
 Ran 10 tests
+
 OK
 ```
 
-## Organização do código
+Os testes usam diretórios temporários, por isso não alteram os documentos reais da pasta `biblioteca/`.
+
+## Organização do projeto
 
 ```text
 biblioteca_digital_python/
@@ -150,65 +185,47 @@ biblioteca_digital_python/
 
 ## Decisões técnicas
 
-1. **Separação entre regra de negócio e interface**  
-   A classe `DigitalLibrary` concentra as regras do sistema. O arquivo `cli.py`
-   apenas executa o menu e chama os métodos da classe.
+### Separação entre regra de negócio e interface
 
-2. **Uso de `pathlib`**  
-   A manipulação de caminhos usa `pathlib`, deixando o código mais legível e
-   compatível com Windows, Linux e macOS.
+Optei por separar a regra de negócio da interface de linha de comando. A classe `DigitalLibrary`, no arquivo `library_manager.py`, concentra as operações principais do sistema. O arquivo `cli.py` fica responsável apenas pela interação com o usuário.
 
-3. **Organização automática por tipo e ano**  
-   Ao adicionar ou criar documentos, o sistema monta automaticamente a estrutura
-   `tipo/ano/nome_do_arquivo`.
+Essa separação facilita a manutenção do projeto e permite testar as regras principais sem depender do menu interativo.
 
-4. **Prevenção de acesso indevido**  
-   O método interno `_resolve_inside_library` impede caminhos como
-   `../arquivo.txt`, evitando manipulação fora da pasta da biblioteca.
+### Uso de `pathlib`
 
-5. **Sem dependências externas**  
-   A escolha pela biblioteca padrão simplifica a execução pelo avaliador.
+A manipulação de caminhos foi feita com `pathlib`, pois esse recurso deixa o código mais legível e funciona bem em Windows, Linux e macOS.
 
-## Configuração recomendada no GitHub
+### Organização automática por tipo e ano
 
-Para demonstrar domínio de Git e GitHub, configure o repositório desta forma:
+Ao adicionar ou criar documentos, o sistema organiza os arquivos no formato:
 
-1. Crie o repositório no GitHub com o nome `biblioteca-digital-python`.
-2. Envie o código para a branch `main`.
-3. Crie uma branch de desenvolvimento, por exemplo:
-
-```bash
-git checkout -b feature/interface-cli
+```text
+tipo/ano/nome_do_arquivo
 ```
 
-4. Faça commits claros e descritivos.
-5. Abra um Pull Request para a `main`.
-6. Use o arquivo `.github/pull_request_template.md` como modelo do PR.
-7. Mantenha o arquivo `CONTRIBUTING.md` no repositório.
+Exemplo:
 
-## Sugestão de commits
-
-```bash
-git add README.md .gitignore
-git commit -m "docs: adiciona visão geral do projeto"
-
-git add biblioteca_digital/library_manager.py biblioteca_digital/__init__.py
-git commit -m "feat: implementa gerenciamento de documentos digitais"
-
-git add biblioteca_digital/cli.py app.py
-git commit -m "feat: adiciona interface de linha de comando"
-
-git add tests/test_library_manager.py
-git commit -m "test: cobre operações de arquivos e diretórios"
-
-git add CONTRIBUTING.md .github/pull_request_template.md
-git commit -m "docs: adiciona guia de contribuição e pull request"
-
-git add docs/
-git commit -m "docs: adiciona manual, testes e feedbacks"
+```text
+biblioteca/pdf/2025/artigo_operador_tecnico_ia_2025.pdf
 ```
+
+### Prevenção de acesso fora da biblioteca
+
+Incluí uma validação para impedir que caminhos externos sejam manipulados pelo sistema. Com isso, entradas como `../arquivo.txt` são bloqueadas, evitando alterações fora da pasta `biblioteca/`.
+
+### Uso da biblioteca padrão
+
+A escolha por não usar pacotes externos foi feita para simplificar a execução do projeto e reduzir problemas de ambiente durante a avaliação.
+
+## Documentação complementar
+
+Além deste README, o projeto contém os seguintes documentos:
+
+- `docs/MANUAL_USUARIO.md`: instruções de uso do sistema;
+- `docs/RELATORIO_TESTES_FEEDBACK.md`: registro dos testes e dos feedbacks considerados;
+- `docs/PLANO_GIT_GITHUB.md`: registro do uso de Git e GitHub no projeto;
+- `CONTRIBUTING.md`: orientações para commits, branches e pull requests.
 
 ## Autor
 
-Projeto acadêmico desenvolvido para a atividade Hora da Prática 2 da disciplina
-Programação para Ciência de Dados.
+Projeto acadêmico desenvolvido por Armando de Souza Stein para a atividade Hora da Prática 2 da disciplina Programação para Ciência de Dados.

@@ -2,7 +2,7 @@
 
 ## Objetivo
 
-Descreva qual problema ou melhoria este Pull Request resolve.
+Descreva o problema corrigido ou a melhoria implementada neste Pull Request.
 
 ## Alterações realizadas
 
